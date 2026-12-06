@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sherwin Kevin Flores — Remote Executive Assistant portfolio, administrative support and workflow automation projects.">
+  <title>Sherwin Kevin Flores | Remote Executive Assistant</title>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121d2e;
+      --surface-light: #19273b;
+      --text: #f3f5f8;
+      --muted: #a7b3c5;
+      --accent: #a9c4e8;
+      --gold: #d6bd8c;
+      --border: rgba(255,255,255,.10);
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: auto;
+    }
+
+    .section {
+      padding: 95px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      color: var(--muted);
+      margin-bottom: 42px;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,18,32,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .87rem;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      padding: 85px 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(72,105,150,.18), transparent 45%),
+        var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #b7e3c5;
+      background: rgba(81,165,112,.12);
+      border: 1px solid rgba(110,190,140,.25);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: .78rem;
+      margin-bottom: 25px;
+    }
+
+    .availability::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #75cf96;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      color: var(--accent);
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 7px;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      color: #111827;
+      background: var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: #ead6ac;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      margin: auto;
+      border: 1px solid rgba(214,189,140,.35);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #263950, #111b2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    }
+
+    .portrait-placeholder {
+      text-align: center;
+      color: var(--muted);
+      padding: 25px;
+    }
+
+    .portrait-placeholder strong {
+      display: block;
+      font-size: 4rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .strength-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .strength {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .strength h3 {
+      font-size: .98rem;
+      margin-bottom: 7px;
+      color: var(--accent);
+    }
+
+    .strength p {
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #0e1828;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      padding: 25px 21px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 13px;
+      transition: .25s;
+    }
+
+    .service-card:hover,
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(169,196,232,.5);
+    }
+
+    .service-icon {
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.03rem;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .project-visual {
+      min-height: 155px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #243750, #172437);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-visual span {
+      font-size: 3rem;
+    }
+
+    .project-content {
+      padding: 23px;
+    }
+
+    .project-number {
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .project-content h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+      margin: 9px 0 12px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: .87rem;
+      margin-bottom: 17px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: .72rem;
+      color: var(--accent);
+      background: rgba(169,196,232,.10);
+      border: 1px solid rgba(169,196,232,.14);
+      border-radius: 20px;
+      padding: 5px 9px;
+    }
+
+    .project-link {
+      color: var(--gold);
+      font-size: .87rem;
+      font-weight: 700;
+    }
+
+    .project-link:hover {
+      color: #f0d9ad;
+    }
+
+    .project-status {
+      color: #9fc7aa;
+      font-size: .76rem;
+      margin-top: 12px;
+    }
+
+    /* TOOLS */
+
+    .tools {
+      background: #0e1828;
+    }
+
+    .tool-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tool-group {
+      padding: 23px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .tool-group h3 {
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .tool-group p {
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      padding: 65px 30px;
+      background:
+        radial-gradient(ellipse at center, rgba(72,105,150,.2), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .contact-box p {
+      max-width: 610px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: relative;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #121d2e;
+        border: 1px solid var(--border);
+        padding: 10px 18px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 40px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .portrait {
+        max-width: 270px;
+      }
+
+      .strength-list,
+      .card-grid,
+      .projects-grid,
+      .tool-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 45px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">SKF<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Support Areas</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="availability">Open to Remote Opportunities</div>
+
+          <h1>Sherwin Kevin Flores</h1>
+
+          <h2>Remote Executive Assistant</h2>
+
+          <p class="hero-description">
+            Helping executives and business owners stay organized,
+            manage priorities, and streamline administrative workflows
+            through reliable support and practical technology solutions.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <div class="portrait-placeholder">
+            <strong>SKF</strong>
+            Your professional portrait will go here.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-copy">
+          <div class="eyebrow">01 — About Me</div>
+          <h2 class="section-title">Professional experience. A proactive mindset.</h2>
+
+          <p>
+            I'm an aspiring Remote Executive Assistant transitioning
+            from a professional background in Risk and Fraud Analysis,
+            with additional experience in administrative operations,
+            inventory control, records management, and coordination.
+          </p>
+
+          <p>
+            My background has strengthened my ability to analyze
+            information, investigate issues, manage sensitive data,
+            maintain accurate documentation, and handle multiple
+            responsibilities with attention to detail.
+          </p>
+
+          <p>
+            I'm continuously developing my administrative and
+            technology skills, including practical workflow automation
+            using Google Workspace and Make.com.
+          </p>
+        </div>
+
+        <div class="strength-list">
+          <div class="strength">
+            <h3>Organization</h3>
+            <p>Task coordination, documentation, and information management.</p>
+          </div>
+
+          <div class="strength">
+            <h3>Analytical Thinking</h3>
+            <p>Research, investigation, verification, and problem-solving.</p>
+          </div>
+
+          <div class="strength">
+            <h3>Confidentiality</h3>
+            <p>Responsible handling of sensitive information and records.</p>
+          </div>
+
+          <div class="strength">
+            <h3>Adaptability</h3>
+            <p>Independent work, learning new systems, and process improvement.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUPPORT AREAS -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="eyebrow">02 — What I Bring</div>
+        <h2 class="section-title">Support Areas</h2>
+        <p class="section-intro">
+          Skills and capabilities I can bring to executive and
+          administrative support roles.
+        </p>
+
+        <div class="card-grid">
+
+          <div class="service-card">
+            <div class="service-icon">📋</div>
+            <h3>Executive Support</h3>
+            <p>Task organization, scheduling support, prioritization,
+              follow-ups, and deadline monitoring.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🗂️</div>
+            <h3>Administrative Operations</h3>
+            <p>Documentation, records management, spreadsheet
+              organization, and information tracking.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🔎</div>
+            <h3>Research & Analysis</h3>
+            <p>Information gathering, investigation, verification,
+              reporting, and analytical problem-solving.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">⚙️</div>
+            <h3>Workflow Automation</h3>
+            <p>Practical workflow automation and Google Workspace
+              integrations using Make.com.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="eyebrow">03 — Practical Experience</div>
+        <h2 class="section-title">Featured Automation Projects</h2>
+        <p class="section-intro">
+          Self-initiated portfolio projects designed, built, and
+          successfully tested to demonstrate practical applications
+          of workflow automation in administrative tasks.
+        </p>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-visual"><span>✉️</span></div>
+            <div class="project-content">
+              <div class="project-number">PROJECT 01</div>
+              <h3>Automated Client Inquiry Management</h3>
+              <p>
+                Collects client inquiries, records submissions in
+                Google Sheets, and sends personalized acknowledgment emails.
+              </p>
+              <div class="tags">
+                <span class="tag">Google Forms</span>
+                <span class="tag">Google Sheets</span>
+                <span class="tag">Make.com</span>
+                <span class="tag">Gmail</span>
+              </div>
+              <a class="project-link"
+                href="https://app.notion.com/p/Project-01-Automated-Client-Inquiry-Management-4227eb7e0a9280759968fca15c131b22?pvs=21"
+                target="_blank" rel="noopener noreferrer">View Case Study →</a>
+              <div class="project-status">✓ Completed and successfully tested</div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual"><span>📅</span></div>
+            <div class="project-content">
+              <div class="project-number">PROJECT 02</div>
+              <h3>Automated Meeting Coordination</h3>
+              <p>
+                Processes approved meeting requests, creates calendar
+                events, sends confirmations, and updates scheduling records.
+              </p>
+              <div class="tags">
+                <span class="tag">Google Forms</span>
+                <span class="tag">Google Calendar</span>
+                <span class="tag">Make.com</span>
+                <span class="tag">Gmail</span>
+              </div>
+              <a class="project-link"
+                href="https://app.notion.com/p/Project-02-Automated-Meeting-Coordination-Calendar-Management-4267eb7e0a9280528b1de2a1bcccf18c?pvs=21"
+                target="_blank" rel="noopener noreferrer">View Case Study →</a>
+              <div class="project-status">✓ Completed and successfully tested</div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-visual"><span>📁</span></div>
+            <div class="project-content">
+              <div class="project-number">PROJECT 03</div>
+              <h3>Automated Document & Expense Management</h3>
+              <p>
+                Organizes expense records, supports administrative
+                review, moves verified receipts, and updates processing statuses.
+              </p>
+              <div class="tags">
+                <span class="tag">Google Forms</span>
+                <span class="tag">Google Sheets</span>
+                <span class="tag">Make.com</span>
+                <span class="tag">Google Drive</span>
+              </div>
+              <a class="project-link"
+                href="https://app.notion.com/p/Project-03-Automated-Document-Expense-Management-4297eb7e0a928032bba7c485df18548e?pvs=21"
+                target="_blank" rel="noopener noreferrer">View Case Study →</a>
+              <div class="project-status">✓ Completed and successfully tested</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section tools" id="tools">
+      <div class="container">
+        <div class="eyebrow">04 — My Technology Stack</div>
+        <h2 class="section-title">Tools & Technologies</h2>
+        <p class="section-intro">
+          Applications and platforms I use or have experience
+          working with to support productivity and organized workflows.
+        </p>
+
+        <div class="tool-groups">
+
+          <div class="tool-group">
+            <h3>Google Workspace</h3>
+            <p>Google Docs · Google Sheets · Google Drive ·
+              Google Forms · Google Calendar · Gmail</p>
+          </div>
+
+          <div class="tool-group">
+            <h3>Microsoft Office</h3>
+            <p>Microsoft Word · Microsoft Excel · Microsoft Outlook ·
+              Microsoft Teams (basic familiarity)</p>
+          </div>
+
+          <div class="tool-group">
+            <h3>Communication</h3>
+            <p>Slack · Zoom · Telegram · Viber</p>
+          </div>
+
+          <div class="tool-group">
+            <h3>AI & Productivity</h3>
+            <p>ChatGPT · Claude</p>
+          </div>
+
+          <div class="tool-group">
+            <h3>Workflow Automation</h3>
+            <p>Make.com · Zapier (familiarity) · n8n (familiarity)</p>
+          </div>
+
+          <div class="tool-group">
+            <h3>Core Capabilities</h3>
+            <p>Documentation · Data Tracking · Research ·
+              Information Management · Process Improvement</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="eyebrow">05 — Contact</div>
+          <h2 class="section-title">Let's Work Together</h2>
+
+          <p>
+            I'm open to remote Executive Assistant and Virtual
+            Assistant opportunities where I can contribute my
+            organizational, analytical, administrative, and
+            technology skills.
+          </p>
+
+          <a class="btn btn-primary"
+            href="mailto:kevzz.flores028@gmail.com">
+            Email Me
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sherwin Kevin Flores.
+      All rights reserved.
+      <br>Designed as a professional portfolio.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
